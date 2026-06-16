@@ -7,8 +7,7 @@ The official [TRES Finance](https://tres.finance) plugin for [Claude Code](https
 ```
 tres-finance-plugin/
 ├── .claude-plugin/
-│   ├── plugin.json        # Plugin metadata & userConfig
-│   └── marketplace.json   # Marketplace listing
+│   └── plugin.json        # Plugin metadata & userConfig
 ├── skills/
 │   ├── tres-asc845-swap-reprice-skill/ # ASC 845 swap repricing (clearing account zero-out)
 │   ├── tres-explorer-tx-to-ledger/    # Explorer TX -> ledger entry
@@ -131,13 +130,13 @@ On first enable, a browser window opens for you to log in to your TRES Finance a
 
 ## Installation
 
-Install via the Claude Code plugin system:
+This plugin is being submitted to the [Claude Plugins Community marketplace](https://github.com/anthropics/claude-plugins-community). Once accepted, it can be installed via:
 
 ```bash
-/plugin marketplace add tres-finance/tres-finance-plugin
+/plugin install tres-finance-plugin@claude-plugins-community
 ```
 
-Or for local development:
+For local development, point Claude Code directly at a clone of this repo:
 
 ```bash
 claude --plugin-dir ./tres-finance-plugin

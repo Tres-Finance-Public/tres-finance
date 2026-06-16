@@ -8,8 +8,8 @@ description: >
   plugin", "release the plugin", "bump the plugin version", "I added a skill",
   "I updated a skill", "ready to push the plugin", "prep the plugin release",
   "plugin checklist", "before I PR the plugin", "/tres-plugin-release". This skill
-  walks the developer through README updates, version bumps in both plugin.json and
-  marketplace.json, CHANGELOG entry, validation, local test, and a security pass.
+  walks the developer through README updates, version bump in plugin.json,
+  CHANGELOG entry, validation, local test, and a security pass.
   Do NOT trigger when an end user is just using the plugin's other skills — only when
   the user is acting as a plugin maintainer making changes to this repo.
 ---
@@ -85,21 +85,15 @@ Compare against the README. Flag any drift to the user.
 
 ---
 
-## Step 3 — Version Bump (BOTH manifests)
+## Step 3 — Version Bump
 
-The version must match in both files or the marketplace listing breaks.
+Bump the `version` field in [.claude-plugin/plugin.json](../../.claude-plugin/plugin.json).
 
-1. Bump in [.claude-plugin/plugin.json](../../.claude-plugin/plugin.json) (`version` field).
-2. Bump in [.claude-plugin/marketplace.json](../../.claude-plugin/marketplace.json)
-   (`plugins[0].version` field).
-
-After editing, verify they match:
+After editing, verify:
 
 ```bash
-grep '"version"' .claude-plugin/plugin.json .claude-plugin/marketplace.json
+grep '"version"' .claude-plugin/plugin.json
 ```
-
-If they don't match, fix before continuing.
 
 ---
 
@@ -194,8 +188,7 @@ Once everything above is green:
 
 1. Stage explicitly (avoid `git add -A`):
    ```bash
-   git add .claude-plugin/plugin.json .claude-plugin/marketplace.json \
-           CHANGELOG.md README.md skills/<changed-skill>/
+   git add .claude-plugin/plugin.json CHANGELOG.md README.md skills/<changed-skill>/
    ```
 2. Commit with a descriptive message in the existing style (see `git log --oneline -5`).
 3. Push the branch and open a PR to `main` with `gh pr create`.
@@ -221,9 +214,9 @@ Done.
 
 | You did this | Files to touch |
 |---|---|
-| Added a new skill | `skills/<name>/`, `README.md` (tree + descriptions), `plugin.json`, `marketplace.json`, `CHANGELOG.md` |
+| Added a new skill | `skills/<name>/`, `README.md` (tree + descriptions), `plugin.json`, `CHANGELOG.md` |
 | Renamed a skill | All of the above + grep for old name across repo |
-| Removed a skill | `skills/<name>/` (delete), `README.md`, `plugin.json`, `marketplace.json`, `CHANGELOG.md` (Removed section) |
+| Removed a skill | `skills/<name>/` (delete), `README.md`, `plugin.json`, `CHANGELOG.md` (Removed section) |
 | Edited a skill body only | `CHANGELOG.md` if user-visible; bump patch version |
 | Changed `.mcp.json` | `CHANGELOG.md`, version bump (minor or major), `README.md` MCP section if surface changed |
 | README typo / docs only | Just commit; no version bump |
@@ -235,7 +228,6 @@ Done.
 | Situation | Action |
 |---|---|
 | `claude plugin validate .` fails | Stop. Fix errors. Re-run. Do not proceed. |
-| Versions in `plugin.json` and `marketplace.json` don't match | Fix immediately — the marketplace listing breaks otherwise. |
 | User wants to skip the local test | Note it in the PR description so reviewer knows. |
 | Pre-commit hook fails | Investigate the hook output. Do NOT pass `--no-verify`. Fix the underlying issue and create a NEW commit. |
 | User asks to bypass any step | Ask why first. If they insist, document the skipped step in the PR. |
